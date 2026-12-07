@@ -1,0 +1,27 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 名前と説明
+description: |-
+  項目とプロパティの、日本語と英語の名前・説明・別名です。1 行が 1 つの名前です。
+
+  - 日本の項目は、名前・説明・別名を持ちます
+  - statement・qualifier の値・プロパティ・単位に出てくる項目とプロパティ（日本の項目でないものを含む）は、名前と説明だけを持ちます。`P31` の値の「企業」（Q4830453）などの名前もここで引けます
+sources:
+  - wikidata
+primary_key: [id, kind, language, ordinal]
+columns:
+  - name: id
+    title: ID
+    description: 項目の QID かプロパティの PID
+  - name: kind
+    title: 種類
+    description: label（名前）、description（説明）、alias（別名）
+    dimension: categorical
+  - name: language
+    title: 言語
+    description: ja か en
+    dimension: categorical
+  - name: ordinal
+    title: 順番
+    description: 別名の並び順（0 から）。名前と説明は 0
+  - name: text
+    title: 文字列

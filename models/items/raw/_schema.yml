@@ -1,0 +1,8 @@
+version: 2
+
+models:
+- name: raw_item
+- name: raw_label
+- name: raw_statement
+- name: raw_qualifier
+- name: raw_sitelink

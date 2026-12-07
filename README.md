@@ -1,2 +1,88 @@
-# dataset-wikidata
-Wikidata items in Japan for Queria
+# Wikidata
+
+国（P17）が日本の Wikidata の項目を、SQL で引けるようにしたデータセットです。施設・寺社・駅・学校・山・川・町丁・企業などの項目を、Wikidata のデータの形（項目・文・修飾子・名前・記事へのリンク）のまま持ちます。
+
+## 出典と利用条件
+
+[Wikidata](https://www.wikidata.org/) の項目を加工しています。Wikidata の構造化データは [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) で提供されています。
+
+- Queria は、項目の JSON を表に分け、日本語と英語の名前・説明・別名だけを残しています
+- 文の出典（reference）は持っていません。出典は各項目のページ（`item.source_url`）で確認できます
+
+## テーブル
+
+| テーブル | 内容 |
+| --- | --- |
+| `items.item` | 1 行が 1 項目。QID、日本語・英語の名前、説明、記事のある言語版の数、出典 URL |
+| `items.statement` | 1 行が 1 つの文。項目・プロパティ・値・ランク。種類（P31）、座標（P625）、法人番号（P3225）、設立日（P571）などはすべてここにあります |
+| `items.qualifier` | 文に付いた修飾子。期間（P580・P582）や時点（P585）など |
+| `items.label` | 日本語と英語の名前・説明・別名。文の値やプロパティに出てくる項目（「企業」「分類」など）の名前も持ちます |
+| `items.sitelink` | Wikipedia などの各言語版の記事名と URL |
+
+## 使い方
+
+項目の位置と種類を、名前つきで取り出す:
+
+```sql
+SELECT
+    i.id,
+    i.label_ja,
+    t.text AS type,
+    c.latitude,
+    c.longitude,
+    i.sitelink_count
+FROM wikidata.items.item AS i
+JOIN wikidata.items.statement AS c
+    ON c.id = i.id AND c.property = 'P625' AND c.rank <> 'deprecated'
+LEFT JOIN wikidata.items.statement AS p
+    ON p.id = i.id AND p.property = 'P31' AND p.rank <> 'deprecated'
+LEFT JOIN wikidata.items.label AS t
+    ON t.id = p.value AND t.kind = 'label' AND t.language = 'ja'
+WHERE i.label_ja LIKE '%国技館%';
+```
+
+種類（P31）ごとに項目を数える:
+
+```sql
+SELECT s.value AS type_id, l.text AS type, count(DISTINCT s.id) AS items
+FROM wikidata.items.statement AS s
+LEFT JOIN wikidata.items.label AS l
+    ON l.id = s.value AND l.kind = 'label' AND l.language = 'ja'
+WHERE s.property = 'P31' AND s.rank <> 'deprecated'
+GROUP BY ALL
+ORDER BY items DESC
+LIMIT 20;
+```
+
+法人番号のある企業を取り出す:
+
+```sql
+SELECT i.id, i.label_ja, s.value AS corporate_number
+FROM wikidata.items.item AS i
+JOIN wikidata.items.statement AS s ON s.id = i.id AND s.property = 'P3225'
+LIMIT 20;
+```
+
+## 収録範囲と値の読み方
+
+- 収録するのは、国（P17）の文のうち最も高いランクの値に日本（Q17）がある項目です。日本にあっても P17 の無い項目は入りません。人物は国籍（P27）で日本と結びつくため、ほとんど入りません
+- 座標の無い項目も入ります。位置を使うときは P625 の文がある項目に絞ってください
+- 同じプロパティに値が複数あるときは、ランクが preferred の文があればそれを、無ければ normal の文を使うのが Wikidata の決まりです。deprecated は誤りや古い値として残された文です
+- 時刻の値は Wikidata の形（`1985-01-09T00:00:00Z`）のまま持ち、精度を `time_precision` に持ちます（9 は年、10 は年月、11 は年月日）。精度より細かい桁は意味を持ちません
+- 名前・説明・別名は日本語（ja）と英語（en）だけです
+
+## ビルド
+
+```bash
+git clone https://github.com/queria-io/dataset-shared.git shared  # 初回のみ。更新は git -C shared pull
+uv sync
+bash scripts/build.sh
+```
+
+`main.py` が Wikidata Query Service で P17 が日本の項目の QID を集め、Wikidata の API（`wbgetentities`）で 50 件ずつ項目を取ります。API の回数制限（連絡先つきの User-Agent で毎分 200 回）に合わせて呼び出しの間を空けるので、取得に 1 時間ほどかかります。そのあと dbt build で各テーブルを作り直します。Sync は毎月 4 日 03:00（JST）に取得し直します。
+
+取得した JSON を表の行に分ける処理は、テスト用の項目で確認できます。
+
+```bash
+uv run python -m unittest discover -s tests -p 'test_*.py'
+```
