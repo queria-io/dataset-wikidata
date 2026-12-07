@@ -10,8 +10,10 @@ import gzip
 import json
 import logging
 import re
+import threading
 import time
 from collections.abc import Callable, Iterable, Iterator
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
 from pathlib import Path
 from typing import TextIO
@@ -26,8 +28,10 @@ logger = logging.getLogger("pipelines")
 # Wikimedia の API は、連絡先の URL を含む User-Agent の利用者に毎分 200 回まで答える。
 # 形の合わない User-Agent は毎分 10 回に絞られる
 USER_AGENT = "QueriaDatasetWikidata/1.0 (https://github.com/queria-io/dataset-wikidata) python-urllib"
-# 毎分 200 回を超えないよう、API の呼び出しの間を空ける
-MIN_INTERVAL = 0.35
+# 毎分 200 回を超えないよう、API の呼び出しを始める間を空ける。1 回に 0.5 秒ほどかかるので、
+# 同時に 3 本まで（Wikimedia の勧める上限）送って間隔を詰める
+MIN_INTERVAL = 0.31
+CONCURRENCY = 3
 SPARQL_URL = "https://query.wikidata.org/sparql"
 API_URL = "https://www.wikidata.org/w/api.php"
 
@@ -43,6 +47,8 @@ RATE_LIMIT_RETRIES = 30
 
 ENTITY_ID = re.compile(r"^[QP][1-9][0-9]*$")
 ENTITY_URL = "http://www.wikidata.org/entity/"
+# 時刻の値の暦。古い寺社の創建日などはユリウス暦で入っている
+CALENDARS = {"Q1985727": "gregorian", "Q1985786": "julian"}
 
 
 def _post(url: str, form: dict[str, str]) -> bytes:
@@ -80,14 +86,22 @@ def _entity_order(entity_id: str) -> tuple[str, int]:
     return entity_id[0], int(entity_id[1:])
 
 
-_last_call = 0.0
+_pace_lock = threading.Lock()
+_next_call = 0.0
+
+
+def _pace() -> None:
+    """前の呼び出しの開始から MIN_INTERVAL 秒たつまで待つ。スレッドをまたいで数える。"""
+    global _next_call
+    with _pace_lock:
+        start = max(time.monotonic(), _next_call)
+        _next_call = start + MIN_INTERVAL
+    time.sleep(max(0.0, start - time.monotonic()))
 
 
 def get_entities(ids: list[str], props: str) -> dict[str, dict]:
     """wbgetentities で項目を取る。消えた項目・転送された項目は返さない。"""
-    global _last_call
-    time.sleep(max(0.0, _last_call + MIN_INTERVAL - time.monotonic()))
-    _last_call = time.monotonic()
+    _pace()
     form = {
         "action": "wbgetentities",
         "format": "json",
@@ -112,6 +126,17 @@ def batches(ids: list[str], size: int = BATCH_SIZE) -> Iterator[list[str]]:
         yield ids[start : start + size]
 
 
+def fetch_batches(
+    executor: ThreadPoolExecutor,
+    fetch: Callable[[list[str], str], dict[str, dict]],
+    ids: list[str],
+    props: str,
+) -> Iterator[tuple[list[str], dict[str, dict]]]:
+    """ids を 50 件ずつ並行して取り、元の順に返す。"""
+    chunks = list(batches(ids))
+    yield from zip(chunks, executor.map(lambda chunk: fetch(chunk, props), chunks))
+
+
 def snak_value(snak: dict) -> dict:
     """snak の値を、型によらず同じ列に入れる。値の無い snak（somevalue・novalue）は value が NULL。"""
     row = {
@@ -119,6 +144,7 @@ def snak_value(snak: dict) -> dict:
         "data_type": snak.get("datatype"),
         "value": None,
         "time_precision": None,
+        "calendar": None,
         "unit": None,
         "latitude": None,
         "longitude": None,
@@ -139,6 +165,7 @@ def snak_value(snak: dict) -> dict:
         case "time":
             row["value"] = value["time"].removeprefix("+")
             row["time_precision"] = value["precision"]
+            row["calendar"] = CALENDARS.get(value.get("calendarmodel", "").removeprefix(ENTITY_URL))
         case "quantity":
             row["value"] = value["amount"].removeprefix("+")
             unit = value.get("unit", "1")
@@ -252,6 +279,9 @@ def download_items(
     output_dir.mkdir(parents=True, exist_ok=True)
     counts = dict.fromkeys(TABLES, 0)
     with ExitStack() as stack:
+        # 例外のときは送っていない呼び出しを取り消して抜ける
+        executor = stack.enter_context(ThreadPoolExecutor(CONCURRENCY))
+        stack.callback(executor.shutdown, wait=False, cancel_futures=True)
         outs = {
             table: stack.enter_context(
                 gzip.open(stack.enter_context(replacing(output_dir / f"{table}.ndjson.gz")), "wt", encoding="utf-8")
@@ -260,8 +290,8 @@ def download_items(
         }
         seen = set()
         referenced = set()
-        for number, batch in enumerate(batches(ids), 1):
-            entities = fetch(batch, "info|labels|descriptions|aliases|claims|sitelinks/urls")
+        item_props = "info|labels|descriptions|aliases|claims|sitelinks/urls"
+        for number, (batch, entities) in enumerate(fetch_batches(executor, fetch, ids, item_props), 1):
             for qid in batch:
                 entity = entities.get(qid)
                 if entity is None:
@@ -279,8 +309,7 @@ def download_items(
         # 日本の項目に無い、値として出てくる項目とプロパティは、名前と説明だけを持つ
         others = sorted(referenced - seen, key=_entity_order)
         logger.info("%d referenced entities", len(others))
-        for batch in batches(others):
-            entities = fetch(batch, "labels|descriptions")
+        for batch, entities in fetch_batches(executor, fetch, others, "labels|descriptions"):
             for entity_id in batch:
                 entity = entities.get(entity_id)
                 if entity is not None:

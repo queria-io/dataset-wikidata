@@ -41,13 +41,17 @@ columns:
     description: |-
       値を文字列にしたもの。型ごとの形:
       - wikibase-item・wikibase-property: QID・PID（Q4830453）。名前は label 表で引く
-      - time: Wikidata の時刻の形（1985-03-14T00:00:00Z）。精度より細かい桁は 0 か 1 で埋まっている。精度は time_precision
+      - time: Wikidata の時刻の形（1985-03-14T00:00:00Z）。精度より細かい桁は 0 か 1 で埋まっている。精度は time_precision、暦は calendar
       - quantity: 数値の文字列。単位は unit
       - globe-coordinate: 「緯度,経度」。地球の座標なら latitude・longitude にも入る
       - monolingualtext: 文字列。言語は language
   - name: time_precision
     title: 時刻の精度
     description: time の値の精度。9 は年、10 は年月、11 は年月日まで。ほかの型は NULL
+  - name: calendar
+    title: 暦
+    description: time の値の暦。gregorian（グレゴリオ暦）か julian（ユリウス暦）。1582 年より前の日付の多くはユリウス暦で、そのままではグレゴリオ暦の日付と比べられない。ほかの型は NULL
+    dimension: categorical
   - name: unit
     title: 単位
     description: quantity の単位の QID（Q11573 はメートル）。単位の無い量と、ほかの型は NULL

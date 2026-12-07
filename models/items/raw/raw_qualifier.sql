@@ -12,6 +12,7 @@ from read_json(
         'data_type': 'VARCHAR',
         'value': 'VARCHAR',
         'time_precision': 'INTEGER',
+        'calendar': 'VARCHAR',
         'unit': 'VARCHAR',
         'latitude': 'DOUBLE',
         'longitude': 'DOUBLE',
