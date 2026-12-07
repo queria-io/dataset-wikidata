@@ -39,7 +39,8 @@ OUTPUT_DIR = Path("data/items")
 TABLES = ("item", "label", "statement", "qualifier", "sitelink")
 
 JAPAN_ITEMS_QUERY = "SELECT ?item WHERE { ?item wdt:P17 wd:Q17 . }"
-LANGUAGES = ("ja", "en")
+# 名前・説明・別名を取る言語。中国語は簡体・繁体と、どちらでもない zh を別に持つ
+LANGUAGES = ("ja", "en", "zh-hans", "zh-hant", "zh", "ko")
 # wbgetentities が 1 回で返す項目の上限（ログインしない利用者）
 BATCH_SIZE = 50
 REQUEST_TIMEOUT = 120

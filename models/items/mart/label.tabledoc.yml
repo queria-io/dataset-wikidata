@@ -1,7 +1,7 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title: 名前と説明
 description: |-
-  項目とプロパティの、日本語と英語の名前・説明・別名です。1 行が 1 つの名前です。
+  項目とプロパティの、日本語・英語・中国語・韓国語の名前・説明・別名です。1 行が 1 つの名前です。
 
   - 日本の項目は、名前・説明・別名を持ちます
   - statement・qualifier の値・プロパティ・単位に出てくる項目とプロパティ（日本の項目でないものを含む）は、名前と説明だけを持ちます。`P31` の値の「企業」（Q4830453）などの名前もここで引けます
@@ -18,7 +18,7 @@ columns:
     dimension: categorical
   - name: language
     title: 言語
-    description: ja か en
+    description: ja（日本語）、en（英語）、zh-hans（中国語 簡体字）、zh-hant（中国語 繁体字）、zh（中国語、字体の指定なし）、ko（韓国語）
     dimension: categorical
   - name: ordinal
     title: 順番
