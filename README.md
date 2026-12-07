@@ -6,7 +6,7 @@
 
 [Wikidata](https://www.wikidata.org/) の項目を加工しています。Wikidata の構造化データは [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) で提供されています。
 
-- Queria は、項目の JSON を表に分け、日本語と英語の名前・説明・別名だけを残しています
+- Queria は、項目の JSON を表に分け、日本語・英語・中国語・韓国語の名前・説明・別名だけを残しています
 - 文の出典（reference）は持っていません。出典は各項目のページ（`item.source_url`）で確認できます
 
 ## テーブル
@@ -16,7 +16,7 @@
 | `items.item` | 1 行が 1 項目。QID、日本語・英語の名前、説明、記事のある言語版の数、出典 URL |
 | `items.statement` | 1 行が 1 つの文。項目・プロパティ・値・ランク。種類（P31）、座標（P625）、法人番号（P3225）、設立日（P571）などはすべてここにあります |
 | `items.qualifier` | 文に付いた修飾子。期間（P580・P582）や時点（P585）など |
-| `items.label` | 日本語と英語の名前・説明・別名。文の値やプロパティに出てくる項目（「企業」「分類」など）の名前も持ちます |
+| `items.label` | 日本語・英語・中国語・韓国語の名前・説明・別名。文の値やプロパティに出てくる項目（「企業」「分類」など）の名前も持ちます |
 | `items.sitelink` | Wikipedia などの各言語版の記事名と URL |
 
 ## 使い方
@@ -63,13 +63,43 @@ JOIN wikidata.items.statement AS s ON s.id = i.id AND s.property = 'P3225'
 LIMIT 20;
 ```
 
+外部の ID（データ型が external-id の文）ごとに、付いている項目を数える。地方公共団体コード（P429）・法人番号（P3225）・OpenStreetMap の ID（P402）などで、ほかのデータセットと結合できます:
+
+```sql
+SELECT s.property, l.text AS property_name, count(DISTINCT s.id) AS items
+FROM wikidata.items.statement AS s
+LEFT JOIN wikidata.items.label AS l
+    ON l.id = s.property AND l.kind = 'label' AND l.language = 'ja'
+WHERE s.data_type = 'external-id' AND s.rank <> 'deprecated'
+GROUP BY ALL
+ORDER BY items DESC
+LIMIT 30;
+```
+
+地方公共団体コードから項目を引く（P429 は検査数字つきの 6 桁）:
+
+```sql
+SELECT i.id, i.label_ja, s.value AS local_government_code
+FROM wikidata.items.statement AS s
+JOIN wikidata.items.item AS i ON i.id = s.id
+WHERE s.property = 'P429' AND s.value = '131130';
+```
+
+施設の名前を中国語（簡体字）・韓国語で引く:
+
+```sql
+SELECT id, language, text
+FROM wikidata.items.label
+WHERE id = 'Q176821' AND kind = 'label' AND language IN ('zh-hans', 'ko');
+```
+
 ## 収録範囲と値の読み方
 
 - 収録するのは、国（P17）の文のうち最も高いランクの値に日本（Q17）がある項目です。日本にあっても P17 の無い項目は入りません。人物は国籍（P27）で日本と結びつくため、ほとんど入りません
 - 座標の無い項目も入ります。位置を使うときは P625 の文がある項目に絞ってください
 - 同じプロパティに値が複数あるときは、ランクが preferred の文があればそれを、無ければ normal の文を使うのが Wikidata の決まりです。deprecated は誤りや古い値として残された文です
 - 時刻の値は Wikidata の形（`1985-01-09T00:00:00Z`）のまま持ち、精度を `time_precision`（9 は年、10 は年月、11 は年月日）、暦を `calendar`（gregorian・julian）に持ちます。精度より細かい桁は意味を持ちません。古い寺社の創建日などはユリウス暦の日付です
-- 名前・説明・別名は日本語（ja）と英語（en）だけです
+- 名前・説明・別名は日本語（ja）・英語（en）・中国語（zh-hans・zh-hant・zh）・韓国語（ko）だけです。`item` 表の名前と説明は日本語と英語です
 
 ## ビルド
 

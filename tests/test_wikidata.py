@@ -21,7 +21,7 @@ KOKUGIKAN = {
     "lastrevid": 1,
     "labels": {"ja": {"language": "ja", "value": "両国国技館"}, "en": {"language": "en", "value": "Ryōgoku Kokugikan"}},
     "descriptions": {"ja": {"language": "ja", "value": "東京都墨田区にある競技場"}},
-    "aliases": {"ja": [{"language": "ja", "value": "国技館"}, {"language": "ja", "value": "両国"}]},
+    "aliases": {"ko": [{"language": "ko", "value": "료고쿠"}], "ja": [{"language": "ja", "value": "国技館"}, {"language": "ja", "value": "両国"}]},
     "sitelinks": {
         "jawiki": {"site": "jawiki", "title": "両国国技館", "url": "https://ja.wikipedia.org/wiki/%E4%B8%A1%E5%9B%BD%E5%9B%BD%E6%8A%80%E9%A4%A8"},
         "enwiki": {"site": "enwiki", "title": "Ryōgoku Kokugikan", "url": "https://en.wikipedia.org/wiki/Ry%C5%8Dgoku_Kokugikan"},
@@ -61,6 +61,7 @@ class EntityRowsTest(unittest.TestCase):
         labels = [(r["kind"], r["language"], r["ordinal"], r["text"]) for r in wikidata.entity_rows(KOKUGIKAN)["label"]]
         self.assertIn(("alias", "ja", 1, "両国"), labels)
         self.assertIn(("label", "en", 0, "Ryōgoku Kokugikan"), labels)
+        self.assertIn(("alias", "ko", 0, "료고쿠"), labels)
 
     def test_statements_in_property_order(self):
         statements = wikidata.entity_rows(KOKUGIKAN)["statement"]
