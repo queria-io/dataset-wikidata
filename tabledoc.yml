@@ -1,0 +1,36 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: wikidata
+title: Wikidata
+description: |-
+  Wikidata の項目のうち、国（P17）が日本のものです。施設・寺社・駅・学校・山・川・町丁・企業などの項目を、Wikidata のデータの形（項目・文・修飾子・名前・記事へのリンク）のまま毎月更新します。
+
+  出典：Wikidata（CC0 1.0）。Queria が加工したものです。
+topics:
+  - Wikidata
+  - 施設
+  - ランドマーク
+  - 地名
+  - 寺社
+  - 駅
+  - 学校
+  - 企業
+  - 法人番号
+  - 名寄せ
+  - オープンデータ
+language: ja
+licenses:
+  - CC0-1.0
+sources:
+  - id: wikidata
+    title: Wikidata
+    url: https://www.wikidata.org/
+contributors:
+  - id: wikidata
+    title: Wikidata contributors
+    url: https://www.wikidata.org/
+    roles:
+      - rightsHolder
+update_frequency: monthly
+schemas:
+  - name: items
+    title: 項目

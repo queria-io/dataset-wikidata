@@ -1,0 +1,50 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 文の修飾子
+description: |-
+  文に付いた修飾子（Wikidata の qualifier）です。1 行が 1 つの修飾子です。期間（P580 開始・P582 終了）、時点（P585）、順番などがあります。
+sources:
+  - wikidata
+spatial_coverage: [JP]
+primary_key: [statement_id, property, ordinal]
+columns:
+  - name: statement_id
+    title: 文の ID
+    description: 修飾子が付いた文。statement 表の statement_id
+  - name: property
+    title: プロパティ
+    description: 修飾子のプロパティの ID
+  - name: ordinal
+    title: 順番
+    description: 同じ文・プロパティの中の並び順（0 から）
+  - name: snak_type
+    title: 値の有無
+    description: value（値がある）、somevalue（値はあるが不明）、novalue（値が無い）。value 以外の行は value が NULL
+    dimension: categorical
+  - name: data_type
+    title: 値の型
+    description: Wikidata のデータ型。wikibase-item（項目の QID）、external-id（外部 ID）、string、url、time、quantity、globe-coordinate、monolingualtext、commonsMedia など
+    dimension: categorical
+  - name: value
+    title: 値
+    description: |-
+      値を文字列にしたもの。型ごとの形:
+      - wikibase-item・wikibase-property: QID・PID（Q4830453）。名前は label 表で引く
+      - time: Wikidata の時刻の形（1985-03-14T00:00:00Z）。精度より細かい桁は 0 か 1 で埋まっている。精度は time_precision
+      - quantity: 数値の文字列。単位は unit
+      - globe-coordinate: 「緯度,経度」。地球の座標なら latitude・longitude にも入る
+      - monolingualtext: 文字列。言語は language
+  - name: time_precision
+    title: 時刻の精度
+    description: time の値の精度。9 は年、10 は年月、11 は年月日まで。ほかの型は NULL
+  - name: unit
+    title: 単位
+    description: quantity の単位の QID（Q11573 はメートル）。単位の無い量と、ほかの型は NULL
+  - name: latitude
+    title: 緯度
+    description: globe-coordinate のうち地球上の座標の緯度
+  - name: longitude
+    title: 経度
+    description: globe-coordinate のうち地球上の座標の経度
+  - name: language
+    title: 言語
+    description: monolingualtext の言語コード（ja、ja-hira など）
