@@ -37,7 +37,8 @@ KOKUGIKAN = {
             "mainsnak": snak("P31", "wikibase-item", {"type": "wikibase-entityid", "value": {"id": "Q483110"}}),
             "qualifiers-order": ["P580"],
             "qualifiers": {"P580": [snak("P580", "time", {"type": "time", "value": {
-                "time": "+1985-01-09T00:00:00Z", "precision": 11}})]},
+                "time": "+1985-01-09T00:00:00Z", "precision": 11,
+                "calendarmodel": "http://www.wikidata.org/entity/Q1985727"}})]},
         }],
         "P2049": [{
             "id": "Q176821$C", "rank": "normal",
@@ -73,12 +74,21 @@ class EntityRowsTest(unittest.TestCase):
 
     def test_qualifier(self):
         [q] = wikidata.entity_rows(KOKUGIKAN)["qualifier"]
-        self.assertEqual((q["statement_id"], q["value"], q["time_precision"]), ("Q176821$B", "1985-01-09T00:00:00Z", 11))
+        self.assertEqual(
+            (q["statement_id"], q["value"], q["time_precision"], q["calendar"]),
+            ("Q176821$B", "1985-01-09T00:00:00Z", 11, "gregorian"),
+        )
 
     def test_coordinate_off_earth_has_no_lat_lon(self):
         row = wikidata.snak_value(snak("P625", "globe-coordinate", {"type": "globecoordinate", "value": {
             "latitude": 1.0, "longitude": 2.0, "globe": "http://www.wikidata.org/entity/Q405"}}))
         self.assertEqual((row["value"], row["latitude"]), ("1.0,2.0", None))
+
+    def test_julian_date(self):
+        row = wikidata.snak_value(snak("P571", "time", {"type": "time", "value": {
+            "time": "+0593-00-00T00:00:00Z", "precision": 9,
+            "calendarmodel": "http://www.wikidata.org/entity/Q1985786"}}))
+        self.assertEqual((row["value"], row["calendar"]), ("0593-00-00T00:00:00Z", "julian"))
 
     def test_referenced_ids(self):
         ids = wikidata.referenced_ids(wikidata.entity_rows(KOKUGIKAN))
@@ -86,6 +96,17 @@ class EntityRowsTest(unittest.TestCase):
 
 
 class DownloadTest(unittest.TestCase):
+    def test_keeps_input_order_across_batches(self):
+        ids = [f"Q{n}" for n in range(1, 160)]
+
+        def fake_fetch(batch, props):
+            return {i: {"id": i, "labels": {"ja": {"value": i}}} for i in batch}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            wikidata.download_items(ids, Path(tmp), fetch=fake_fetch)
+            with gzip.open(Path(tmp) / "item.ndjson.gz", "rt") as f:
+                self.assertEqual([json.loads(line)["id"] for line in f], ids)
+
     def test_writes_tables_and_referenced_labels(self):
         def fake_fetch(ids, props):
             entities = {"Q176821": KOKUGIKAN, "P31": {"id": "P31", "labels": {"ja": {"value": "分類"}}}}
