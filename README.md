@@ -18,6 +18,7 @@
 | `items.qualifier` | 文に付いた修飾子。期間（P580・P582）や時点（P585）など |
 | `items.label` | 日本語・英語・中国語・韓国語の名前・説明・別名。文の値やプロパティに出てくる項目（「企業」「分類」など）の名前も持ちます |
 | `items.sitelink` | Wikipedia などの各言語版の記事名と URL |
+| `items.external_id` | 外部 ID（法人番号・地方公共団体コード・OpenStreetMap の ID など）と項目の対応。プロパティと値の順に並ぶので、値から項目を速く引けます |
 
 ## 使い方
 
@@ -79,10 +80,19 @@ LIMIT 30;
 地方公共団体コードから項目を引く（P429 は検査数字つきの 6 桁）:
 
 ```sql
-SELECT i.id, i.label_ja, s.value AS local_government_code
-FROM wikidata.items.statement AS s
-JOIN wikidata.items.item AS i ON i.id = s.id
-WHERE s.property = 'P429' AND s.value = '131130';
+SELECT i.id, i.label_ja, e.value AS local_government_code
+FROM wikidata.items.external_id AS e
+JOIN wikidata.items.item AS i ON i.id = e.id
+WHERE e.property = 'P429' AND e.value = '131130';
+```
+
+法人番号から会社の項目を引く:
+
+```sql
+SELECT e.id, i.label_ja, i.label_en
+FROM wikidata.items.external_id AS e
+JOIN wikidata.items.item AS i ON i.id = e.id
+WHERE e.property = 'P3225' AND e.value = '1180301018771';
 ```
 
 施設の名前を中国語（簡体字）・韓国語で引く:
