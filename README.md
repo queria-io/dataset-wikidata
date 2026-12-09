@@ -7,18 +7,18 @@
 [Wikidata](https://www.wikidata.org/) の項目を加工しています。Wikidata の構造化データは [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) で提供されています。
 
 - Queria は、項目の JSON を表に分け、日本語・英語・中国語・韓国語の名前・説明・別名だけを残しています
-- 文の出典（reference）は持っていません。出典は各項目のページ（`item.source_url`）で確認できます
+- 文の出典（reference）は持っていません。出典は各項目のページ（`items.items` の `source_url`）で確認できます
 
 ## テーブル
 
 | テーブル | 内容 |
 | --- | --- |
-| `items.item` | 1 行が 1 項目。QID、日本語・英語の名前、説明、記事のある言語版の数、出典 URL |
-| `items.statement` | 1 行が 1 つの文。項目・プロパティ・値・ランク。種類（P31）、座標（P625）、法人番号（P3225）、設立日（P571）などはすべてここにあります |
-| `items.qualifier` | 文に付いた修飾子。期間（P580・P582）や時点（P585）など |
-| `items.label` | 日本語・英語・中国語・韓国語の名前・説明・別名。文の値やプロパティに出てくる項目（「企業」「分類」など）の名前も持ちます |
-| `items.sitelink` | Wikipedia などの各言語版の記事名と URL |
-| `items.external_id` | 外部 ID（法人番号・地方公共団体コード・OpenStreetMap の ID など）と項目の対応。プロパティと値の順に並ぶので、値から項目を速く引けます |
+| `items.items` | 1 行が 1 項目。QID、日本語・英語の名前、説明、記事のある言語版の数、出典 URL |
+| `items.statements` | 1 行が 1 つの文。項目・プロパティ・値・ランク。種類（P31）、座標（P625）、法人番号（P3225）、設立日（P571）などはすべてここにあります |
+| `items.qualifiers` | 文に付いた修飾子。期間（P580・P582）や時点（P585）など |
+| `items.labels` | 日本語・英語・中国語・韓国語の名前・説明・別名。文の値やプロパティに出てくる項目（「企業」「分類」など）の名前も持ちます |
+| `items.sitelinks` | Wikipedia などの各言語版の記事名と URL |
+| `items.external_ids` | 外部 ID（法人番号・地方公共団体コード・OpenStreetMap の ID など）と項目の対応。プロパティと値の順に並ぶので、値から項目を速く引けます |
 
 ## 使い方
 
@@ -32,12 +32,12 @@ SELECT
     c.latitude,
     c.longitude,
     i.sitelink_count
-FROM wikidata.items.item AS i
-JOIN wikidata.items.statement AS c
+FROM wikidata.items.items AS i
+JOIN wikidata.items.statements AS c
     ON c.id = i.id AND c.property = 'P625' AND c.rank <> 'deprecated'
-LEFT JOIN wikidata.items.statement AS p
+LEFT JOIN wikidata.items.statements AS p
     ON p.id = i.id AND p.property = 'P31' AND p.rank <> 'deprecated'
-LEFT JOIN wikidata.items.label AS t
+LEFT JOIN wikidata.items.labels AS t
     ON t.id = p.value AND t.kind = 'label' AND t.language = 'ja'
 WHERE i.label_ja LIKE '%国技館%';
 ```
@@ -46,8 +46,8 @@ WHERE i.label_ja LIKE '%国技館%';
 
 ```sql
 SELECT s.value AS type_id, l.text AS type, count(DISTINCT s.id) AS items
-FROM wikidata.items.statement AS s
-LEFT JOIN wikidata.items.label AS l
+FROM wikidata.items.statements AS s
+LEFT JOIN wikidata.items.labels AS l
     ON l.id = s.value AND l.kind = 'label' AND l.language = 'ja'
 WHERE s.property = 'P31' AND s.rank <> 'deprecated'
 GROUP BY ALL
@@ -59,8 +59,8 @@ LIMIT 20;
 
 ```sql
 SELECT i.id, i.label_ja, s.value AS corporate_number
-FROM wikidata.items.item AS i
-JOIN wikidata.items.statement AS s ON s.id = i.id AND s.property = 'P3225'
+FROM wikidata.items.items AS i
+JOIN wikidata.items.statements AS s ON s.id = i.id AND s.property = 'P3225'
 LIMIT 20;
 ```
 
@@ -68,8 +68,8 @@ LIMIT 20;
 
 ```sql
 SELECT s.property, l.text AS property_name, count(DISTINCT s.id) AS items
-FROM wikidata.items.statement AS s
-LEFT JOIN wikidata.items.label AS l
+FROM wikidata.items.statements AS s
+LEFT JOIN wikidata.items.labels AS l
     ON l.id = s.property AND l.kind = 'label' AND l.language = 'ja'
 WHERE s.data_type = 'external-id' AND s.rank <> 'deprecated'
 GROUP BY ALL
@@ -81,8 +81,8 @@ LIMIT 30;
 
 ```sql
 SELECT i.id, i.label_ja, e.value AS local_government_code
-FROM wikidata.items.external_id AS e
-JOIN wikidata.items.item AS i ON i.id = e.id
+FROM wikidata.items.external_ids AS e
+JOIN wikidata.items.items AS i ON i.id = e.id
 WHERE e.property = 'P429' AND e.value = '131130';
 ```
 
@@ -90,8 +90,8 @@ WHERE e.property = 'P429' AND e.value = '131130';
 
 ```sql
 SELECT e.id, i.label_ja, i.label_en
-FROM wikidata.items.external_id AS e
-JOIN wikidata.items.item AS i ON i.id = e.id
+FROM wikidata.items.external_ids AS e
+JOIN wikidata.items.items AS i ON i.id = e.id
 WHERE e.property = 'P3225' AND e.value = '1180301018771';
 ```
 
@@ -99,7 +99,7 @@ WHERE e.property = 'P3225' AND e.value = '1180301018771';
 
 ```sql
 SELECT id, language, text
-FROM wikidata.items.label
+FROM wikidata.items.labels
 WHERE id = 'Q176821' AND kind = 'label' AND language IN ('zh-hans', 'ko');
 ```
 
@@ -109,7 +109,7 @@ WHERE id = 'Q176821' AND kind = 'label' AND language IN ('zh-hans', 'ko');
 - 座標の無い項目も入ります。位置を使うときは P625 の文がある項目に絞ってください
 - 同じプロパティに値が複数あるときは、ランクが preferred の文があればそれを、無ければ normal の文を使うのが Wikidata の決まりです。deprecated は誤りや古い値として残された文です
 - 時刻の値は Wikidata の形（`1985-01-09T00:00:00Z`）のまま持ち、精度を `time_precision`（9 は年、10 は年月、11 は年月日）、暦を `calendar`（gregorian・julian）に持ちます。精度より細かい桁は意味を持ちません。古い寺社の創建日などはユリウス暦の日付です
-- 名前・説明・別名は日本語（ja）・英語（en）・中国語（zh-hans・zh-hant・zh）・韓国語（ko）だけです。`item` 表の名前と説明は日本語と英語です
+- 名前・説明・別名は日本語（ja）・英語（en）・中国語（zh-hans・zh-hant・zh）・韓国語（ko）だけです。`items` 表の名前と説明は日本語と英語です
 
 ## ビルド
 

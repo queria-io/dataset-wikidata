@@ -4,8 +4,8 @@ description: |-
   日本の項目の文（Wikidata の statement）です。1 行が 1 つの文で、項目・プロパティ・値を持ちます。
 
   - 同じプロパティに値が複数あることがあります。ランク（rank）が preferred の文があればそれを、無ければ normal の文を使うのが Wikidata の決まりです。deprecated は誤りや古い値として残された文です
-  - プロパティの名前は `label` 表で引きます（P31 は「分類」）
-  - 文に付いた期間や順番などの修飾子は `qualifier` 表にあります
+  - プロパティの名前は `labels` 表で引きます（P31 は「分類」）
+  - 文に付いた期間や順番などの修飾子は `qualifiers` 表にあります
   - 出典（reference）は持っていません
 sources:
   - wikidata
@@ -17,7 +17,7 @@ columns:
     description: Wikidata の文の ID（QID$GUID の形）
   - name: id
     title: QID
-    description: 文を持つ項目。item 表の id
+    description: 文を持つ項目。items 表の id
   - name: property
     title: プロパティ
     description: プロパティの ID（P31 は分類、P625 は座標、P3225 は法人番号、P571 は設立日）
@@ -40,7 +40,7 @@ columns:
     title: 値
     description: |-
       値を文字列にしたもの。型ごとの形:
-      - wikibase-item・wikibase-property: QID・PID（Q4830453）。名前は label 表で引く
+      - wikibase-item・wikibase-property: QID・PID（Q4830453）。名前は labels 表で引く
       - time: Wikidata の時刻の形（1985-03-14T00:00:00Z）。精度より細かい桁は 0 か 1 で埋まっている。精度は time_precision、暦は calendar
       - quantity: 数値の文字列。単位は unit
       - globe-coordinate: 「緯度,経度」。地球の座標なら latitude・longitude にも入る

@@ -1,11 +1,11 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title: 外部 ID
 description: |-
-  日本の項目に付いた外部の ID（データ型が external-id の文）です。1 行が 1 つの ID で、`statement` 表から deprecated と値の無い文を除いたものです。
+  日本の項目に付いた外部の ID（データ型が external-id の文）です。1 行が 1 つの ID で、`statements` 表から deprecated と値の無い文を除いたものです。
 
   - プロパティと値の順に並んでいるので、法人番号（P3225）・地方公共団体コード（P429）・OpenStreetMap の ID（P402）・国立国会図書館の典拠 ID（P349）などの値から項目を速く引けます
   - 値は Wikidata に書かれたままの文字列です。同じ項目・プロパティに複数の値があることも、同じ値が複数の項目に付くこともあります
-  - プロパティの名前は `label` 表で引きます
+  - プロパティの名前は `labels` 表で引きます
 sources:
   - wikidata
 primary_key: [property, value, id]
@@ -18,7 +18,7 @@ columns:
     description: 外部 ID の値
   - name: id
     title: QID
-    description: ID が付いた項目。item 表の id
+    description: ID が付いた項目。items 表の id
   - name: rank
     title: ランク
     description: preferred（優先）か normal（通常）。同じ値の文が複数あれば高いほう

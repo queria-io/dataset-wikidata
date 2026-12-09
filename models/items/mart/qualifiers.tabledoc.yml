@@ -9,7 +9,7 @@ primary_key: [statement_id, property, ordinal]
 columns:
   - name: statement_id
     title: 文の ID
-    description: 修飾子が付いた文。statement 表の statement_id
+    description: 修飾子が付いた文。statements 表の statement_id
   - name: property
     title: プロパティ
     description: 修飾子のプロパティの ID
@@ -28,7 +28,7 @@ columns:
     title: 値
     description: |-
       値を文字列にしたもの。型ごとの形:
-      - wikibase-item・wikibase-property: QID・PID（Q4830453）。名前は label 表で引く
+      - wikibase-item・wikibase-property: QID・PID（Q4830453）。名前は labels 表で引く
       - time: Wikidata の時刻の形（1985-03-14T00:00:00Z）。精度より細かい桁は 0 か 1 で埋まっている。精度は time_precision、暦は calendar
       - quantity: 数値の文字列。単位は unit
       - globe-coordinate: 「緯度,経度」。地球の座標なら latitude・longitude にも入る

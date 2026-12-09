@@ -3,7 +3,7 @@ title: 日本の項目
 description: |-
   国（P17）が日本の Wikidata の項目です。1 行が 1 項目です。施設・寺社・駅・学校・山・川・町丁・企業などを含みます。
 
-  - 項目の種類・位置・開業日などの属性は `statement` 表にあります。たとえば種類は P31、座標は P625、法人番号は P3225 の文です
+  - 項目の種類・位置・開業日などの属性は `statements` 表にあります。たとえば種類は P31、座標は P625、法人番号は P3225 の文です
   - `sitelink_count` は、Wikipedia の各言語版などに記事がある数です。よく知られた項目ほど大きくなります
 sources:
   - wikidata
@@ -25,7 +25,7 @@ columns:
   - name: sitelink_count
     title: 記事の数
     description: Wikipedia・Wikivoyage などの各言語版のうち、この項目の記事がある数
-  - name: modified
+  - name: modified_at
     title: 更新日時
     description: Wikidata でこの項目が最後に編集された日時
   - name: revision_id

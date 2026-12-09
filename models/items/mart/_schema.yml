@@ -1,9 +1,9 @@
 version: 2
 
 models:
-- name: item
-- name: label
-- name: statement
-- name: qualifier
-- name: sitelink
-- name: external_id
+- name: items
+- name: labels
+- name: statements
+- name: qualifiers
+- name: sitelinks
+- name: external_ids
