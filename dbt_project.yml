@@ -13,6 +13,11 @@ models:
     +materialized: view
     items:
       raw:
-        +materialized: table
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
       mart:
         +materialized: table
+
+vars:
+  public_names: true

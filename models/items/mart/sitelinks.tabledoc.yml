@@ -1,18 +1,23 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 記事へのリンク
-description: |-
-  日本の項目の、Wikipedia などの各言語版の記事です。1 行が 1 つの記事です。
+title:
+  ja: 記事へのリンク
+  en: Links to articles
+description:
+  ja: |-
+    日本の項目の、Wikipedia などの各言語版の記事です。1 行が 1 つの記事です。
+  en: |-
+    Articles in language editions of Wikipedia and other sites about items in Japan. Each row is one article.
 sources:
   - wikidata
 primary_key: [id, site]
 columns:
   - name: id
     title: QID
-    description: item 表の id
+    description: items テーブルの id
   - name: site
     title: サイト
     description: 記事のあるサイト（jawiki は日本語版 Wikipedia、enwiki は英語版、jawikivoyage は日本語版 Wikivoyage）
   - name: title
     title: 記事名
-  - name: url
+  - name: article_url
     title: 記事の URL

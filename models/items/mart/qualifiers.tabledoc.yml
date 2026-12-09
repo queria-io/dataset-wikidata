@@ -1,33 +1,26 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 項目の文
-description: |-
-  日本の項目の文（Wikidata の statement）です。1 行が 1 つの文で、項目・プロパティ・値を持ちます。
-
-  - 同じプロパティに値が複数あることがあります。ランク（rank）が preferred の文があればそれを、無ければ normal の文を使うのが Wikidata の決まりです。deprecated は誤りや古い値として残された文です
-  - プロパティの名前は `label` 表で引きます（P31 は「分類」）
-  - 文に付いた期間や順番などの修飾子は `qualifier` 表にあります
-  - 出典（reference）は持っていません
+title:
+  ja: 文の修飾子
+  en: Statement qualifiers
+description:
+  ja: |-
+    文に付いた修飾子（Wikidata の qualifier）です。1 行が 1 つの修飾子です。期間（P580 開始・P582 終了）、時点（P585）、順番などがあります。
+  en: |-
+    Qualifiers (Wikidata qualifiers) attached to statements. Each row is one qualifier. They include period (P580 start and P582 end), point in time (P585), and order.
 sources:
   - wikidata
 spatial_coverage: [JP]
-primary_key: [statement_id]
+primary_key: [statement_id, property, ordinal]
 columns:
   - name: statement_id
     title: 文の ID
-    description: Wikidata の文の ID（QID$GUID の形）
-  - name: id
-    title: QID
-    description: 文を持つ項目。item 表の id
+    description: 修飾子が付いた文。statements テーブルの statement_id
   - name: property
     title: プロパティ
-    description: プロパティの ID（P31 は分類、P625 は座標、P3225 は法人番号、P571 は設立日）
+    description: 修飾子のプロパティの ID
   - name: ordinal
     title: 順番
-    description: 同じ項目・プロパティの中の、Wikidata での並び順（0 から）
-  - name: rank
-    title: ランク
-    description: preferred（優先）、normal（通常）、deprecated（非推奨）
-    dimension: categorical
+    description: 同じ文・プロパティの中の並び順（0 から）
   - name: snak_type
     title: 値の有無
     description: value（値がある）、somevalue（値はあるが不明）、novalue（値が無い）。value 以外の行は value が NULL
@@ -40,7 +33,7 @@ columns:
     title: 値
     description: |-
       値を文字列にしたもの。型ごとの形:
-      - wikibase-item・wikibase-property: QID・PID（Q4830453）。名前は label 表で引く
+      - wikibase-item・wikibase-property: QID・PID（Q4830453）。名前は labels テーブルで検索する
       - time: Wikidata の時刻の形（1985-03-14T00:00:00Z）。精度より細かい桁は 0 か 1 で埋まっている。精度は time_precision、暦は calendar
       - quantity: 数値の文字列。単位は unit
       - globe-coordinate: 「緯度,経度」。地球の座標なら latitude・longitude にも入る
@@ -64,6 +57,3 @@ columns:
   - name: language
     title: 言語
     description: monolingualtext の言語コード（ja、ja-hira など）
-  - name: geometry
-    title: 位置
-    description: 地球上の座標の文の POINT。ほかの行は NULL

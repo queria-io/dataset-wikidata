@@ -1,0 +1,34 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 外部 ID
+  en: External IDs
+description:
+  ja: |-
+    日本の項目に付いた外部の ID（データ型が external-id の文）です。1 行が 1 つの ID で、`statements` テーブルから deprecated と値の無い文を除いたものです。
+
+    - プロパティと値の順に並んでいるので、法人番号（P3225）・地方公共団体コード（P429）・OpenStreetMap の ID（P402）・国立国会図書館の典拠 ID（P349）などの値から項目を高速に検索できます
+    - 値は Wikidata に書かれたままの文字列です。同じ項目・プロパティに複数の値があることも、同じ値が複数の項目に付くこともあります
+    - プロパティの名前は `labels` テーブルで検索します
+  en: |-
+    External IDs attached to items in Japan (statements whose data type is external-id). Each row is one ID. It is the `statements` table without deprecated statements and statements without a value.
+
+    - Rows are sorted by property and value, so you can quickly find items by values such as the corporate number (P3225), local government code (P429), OpenStreetMap ID (P402), and National Diet Library authority ID (P349).
+    - Values are strings as written in Wikidata. One item and property can have several values, and one value can be attached to several items.
+    - Look up property names in the `labels` table.
+sources:
+  - wikidata
+primary_key: [property, value, id]
+columns:
+  - name: property
+    title: プロパティ
+    description: 外部 ID のプロパティ（P3225 は法人番号、P429 は全国地方公共団体コード、P402 は OpenStreetMap のリレーション ID）
+  - name: value
+    title: 値
+    description: 外部 ID の値
+  - name: id
+    title: QID
+    description: ID が付いた項目。items テーブルの id
+  - name: rank
+    title: ランク
+    description: preferred（優先）か normal（通常）。同じ値の文が複数あれば高いほう
+    dimension: categorical
