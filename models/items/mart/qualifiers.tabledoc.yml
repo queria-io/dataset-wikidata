@@ -1,7 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 文の修飾子
-description: |-
-  文に付いた修飾子（Wikidata の qualifier）です。1 行が 1 つの修飾子です。期間（P580 開始・P582 終了）、時点（P585）、順番などがあります。
+title:
+  ja: 文の修飾子
+  en: Statement qualifiers
+description:
+  ja: |-
+    文に付いた修飾子（Wikidata の qualifier）です。1 行が 1 つの修飾子です。期間（P580 開始・P582 終了）、時点（P585）、順番などがあります。
+  en: |-
+    Qualifiers (Wikidata qualifiers) attached to statements. Each row is one qualifier. They include period (P580 start and P582 end), point in time (P585), and order.
 sources:
   - wikidata
 spatial_coverage: [JP]
@@ -9,7 +14,7 @@ primary_key: [statement_id, property, ordinal]
 columns:
   - name: statement_id
     title: 文の ID
-    description: 修飾子が付いた文。statements 表の statement_id
+    description: 修飾子が付いた文。statements テーブルの statement_id
   - name: property
     title: プロパティ
     description: 修飾子のプロパティの ID
@@ -28,7 +33,7 @@ columns:
     title: 値
     description: |-
       値を文字列にしたもの。型ごとの形:
-      - wikibase-item・wikibase-property: QID・PID（Q4830453）。名前は labels 表で引く
+      - wikibase-item・wikibase-property: QID・PID（Q4830453）。名前は labels テーブルで検索する
       - time: Wikidata の時刻の形（1985-03-14T00:00:00Z）。精度より細かい桁は 0 か 1 で埋まっている。精度は time_precision、暦は calendar
       - quantity: 数値の文字列。単位は unit
       - globe-coordinate: 「緯度,経度」。地球の座標なら latitude・longitude にも入る

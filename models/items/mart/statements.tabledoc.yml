@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 項目の文
-description: |-
-  日本の項目の文（Wikidata の statement）です。1 行が 1 つの文で、項目・プロパティ・値を持ちます。
+title:
+  ja: 項目の文
+  en: Item statements
+description:
+  ja: |-
+    日本の項目の文（Wikidata の statement）です。1 行が 1 つの文で、項目・プロパティ・値の列があります。
 
-  - 同じプロパティに値が複数あることがあります。ランク（rank）が preferred の文があればそれを、無ければ normal の文を使うのが Wikidata の決まりです。deprecated は誤りや古い値として残された文です
-  - プロパティの名前は `labels` 表で引きます（P31 は「分類」）
-  - 文に付いた期間や順番などの修飾子は `qualifiers` 表にあります
-  - 出典（reference）は持っていません
+    - 同じプロパティに値が複数あることがあります。ランク（rank）が preferred の文があればそれを、無ければ normal の文を使うのが Wikidata の決まりです。deprecated は誤りや古い値として残された文です
+    - プロパティの名前は `labels` テーブルで検索します（P31 は「分類」）
+    - 文に付いた期間や順番などの修飾子は `qualifiers` テーブルにあります
+    - 出典（reference）は持っていません
+  en: |-
+    Statements (Wikidata statements) of items in Japan. Each row is one statement, with its item, property, and value.
+
+    - A property can have several values. By Wikidata convention, use the statement with rank preferred if there is one, and otherwise the statements with rank normal. A deprecated statement is kept as an erroneous or outdated value.
+    - Look up property names in the `labels` table (P31 is "instance of").
+    - Qualifiers attached to a statement, such as period and order, are in the `qualifiers` table.
+    - References are not included.
 sources:
   - wikidata
 spatial_coverage: [JP]
@@ -17,7 +27,7 @@ columns:
     description: Wikidata の文の ID（QID$GUID の形）
   - name: id
     title: QID
-    description: 文を持つ項目。items 表の id
+    description: 文を持つ項目。items テーブルの id
   - name: property
     title: プロパティ
     description: プロパティの ID（P31 は分類、P625 は座標、P3225 は法人番号、P571 は設立日）
@@ -40,7 +50,7 @@ columns:
     title: 値
     description: |-
       値を文字列にしたもの。型ごとの形:
-      - wikibase-item・wikibase-property: QID・PID（Q4830453）。名前は labels 表で引く
+      - wikibase-item・wikibase-property: QID・PID（Q4830453）。名前は labels テーブルで検索する
       - time: Wikidata の時刻の形（1985-03-14T00:00:00Z）。精度より細かい桁は 0 か 1 で埋まっている。精度は time_precision、暦は calendar
       - quantity: 数値の文字列。単位は unit
       - globe-coordinate: 「緯度,経度」。地球の座標なら latitude・longitude にも入る
