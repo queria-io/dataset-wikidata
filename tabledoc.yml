@@ -5,11 +5,11 @@ title:
   en: Wikidata
 description:
   ja: |-
-    Wikidata の項目のうち、国（P17）が日本のものです。施設・寺社・駅・学校・山・川・町丁・企業などの項目を、Wikidata のデータの形（項目・文・修飾子・名前・記事へのリンク）のまま毎月更新します。
+    Wikidata の項目のうち、国（P17）が日本のものです。施設・寺社・駅・学校・山・川・町丁・企業などの項目を、Wikidata のデータの形（項目・文・修飾子・名前・記事へのリンク）のまま毎週更新します。
 
     出典：Wikidata（CC0 1.0）。Queria が加工したものです。
   en: |-
-    Items of Wikidata whose country (P17) is Japan. Items such as facilities, temples and shrines, stations, schools, mountains, rivers, towns and blocks, and companies are updated every month in the data structure of Wikidata (items, statements, qualifiers, names and links to articles).
+    Items of Wikidata whose country (P17) is Japan. Items such as facilities, temples and shrines, stations, schools, mountains, rivers, towns and blocks, and companies are updated every week in the data structure of Wikidata (items, statements, qualifiers, names and links to articles).
 
     Source: Wikidata (CC0 1.0). Processed by Queria.
 topics:
@@ -37,7 +37,7 @@ contributors:
     url: https://www.wikidata.org/
     roles:
       - rightsHolder
-update_frequency: monthly
+update_frequency: weekly
 schemas:
   - name: items
     title: 項目

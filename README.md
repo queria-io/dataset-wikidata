@@ -119,7 +119,7 @@ uv sync
 bash scripts/build.sh
 ```
 
-`main.py` が Wikidata Query Service で P17 が日本の項目の QID を集め、Wikidata の API（`wbgetentities`）で 50 件ずつ項目を取ります。API の回数制限（連絡先つきの User-Agent で毎分 200 回）に合わせて、同時に 3 本まで、呼び出しを始める間を空けて送るので、取得に 1 時間ほどかかります。そのあと dbt build で各テーブルを作り直します。Sync は毎月 4 日 03:00（JST）に取得し直します。
+`main.py` が Wikidata Query Service で P17 が日本の項目の QID を集め、Wikidata の API（`wbgetentities`）で 50 件ずつ項目を取ります。API の回数制限（連絡先つきの User-Agent で毎分 200 回）に合わせて、同時に 3 本まで、呼び出しを始める間を空けて送るので、取得に 1 時間ほどかかります。そのあと dbt build で各テーブルを作り直します。Sync は毎週金曜 03:00（JST）に取得し直します。
 
 取得した JSON を表の行に分ける処理は、テスト用の項目で確認できます。
 
