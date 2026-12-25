@@ -40,4 +40,6 @@ contributors:
 update_frequency: weekly
 schemas:
   - name: items
-    title: 項目
+    title:
+      ja: 項目
+      en: Items
