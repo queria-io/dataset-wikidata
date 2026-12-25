@@ -20,15 +20,29 @@ sources:
 primary_key: [property, value, id]
 columns:
   - name: property
-    title: プロパティ
-    description: 外部 ID のプロパティ（P3225 は法人番号、P429 は全国地方公共団体コード、P402 は OpenStreetMap のリレーション ID）
+    title:
+      ja: プロパティ
+      en: Property
+    description:
+      ja: 外部 ID のプロパティ（P3225 は法人番号、P429 は全国地方公共団体コード、P402 は OpenStreetMap のリレーション ID）
+      en: External ID property (P3225 is the corporate number, P429 the local government code, P402 the OpenStreetMap relation ID)
   - name: value
-    title: 値
-    description: 外部 ID の値
+    title:
+      ja: 値
+      en: Value
+    description:
+      ja: 外部 ID の値
+      en: Value of the external ID
   - name: id
     title: QID
-    description: ID が付いた項目。items テーブルの id
+    description:
+      ja: ID が付いた項目。items テーブルの id
+      en: Item with an ID. id of the items table
   - name: rank
-    title: ランク
-    description: preferred（優先）か normal（通常）。同じ値の文が複数あれば高いほう
+    title:
+      ja: ランク
+      en: Rank
+    description:
+      ja: preferred（優先）か normal（通常）。同じ値の文が複数あれば高いほう
+      en: preferred or normal. If there are several statements with the same value, the higher one
     dimension: categorical

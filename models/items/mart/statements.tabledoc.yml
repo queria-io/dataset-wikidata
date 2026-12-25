@@ -23,31 +23,59 @@ spatial_coverage: [JP]
 primary_key: [statement_id]
 columns:
   - name: statement_id
-    title: 文の ID
-    description: Wikidata の文の ID（QID$GUID の形）
+    title:
+      ja: 文の ID
+      en: Sentence ID
+    description:
+      ja: Wikidata の文の ID（QID$GUID の形）
+      en: Wikidata statement ID (in the form QID$GUID)
   - name: id
     title: QID
-    description: 文を持つ項目。items テーブルの id
+    description:
+      ja: 文を持つ項目。items テーブルの id
+      en: Item that has the statement. id in the items table
   - name: property
-    title: プロパティ
-    description: プロパティの ID（P31 は分類、P625 は座標、P3225 は法人番号、P571 は設立日）
+    title:
+      ja: プロパティ
+      en: Property
+    description:
+      ja: プロパティの ID（P31 は分類、P625 は座標、P3225 は法人番号、P571 は設立日）
+      en: Property ID (P31 is instance of, P625 is coordinates, P3225 is corporate number, P571 is inception date)
   - name: ordinal
-    title: 順番
-    description: 同じ項目・プロパティの中の、Wikidata での並び順（0 から）
+    title:
+      ja: 順番
+      en: Sequence
+    description:
+      ja: 同じ項目・プロパティの中の、Wikidata での並び順（0 から）
+      en: Order within the same item and property as in Wikidata (from 0)
   - name: rank
-    title: ランク
-    description: preferred（優先）、normal（通常）、deprecated（非推奨）
+    title:
+      ja: ランク
+      en: Rank
+    description:
+      ja: preferred（優先）、normal（通常）、deprecated（非推奨）
+      en: preferred, normal, deprecated
     dimension: categorical
   - name: snak_type
-    title: 値の有無
-    description: value（値がある）、somevalue（値はあるが不明）、novalue（値が無い）。value 以外の行は value が NULL
+    title:
+      ja: 値の有無
+      en: Presence of value
+    description:
+      ja: value（値がある）、somevalue（値はあるが不明）、novalue（値が無い）。value 以外の行は value が NULL
+      en: value (there is a value), somevalue (there is a value but it is unknown), novalue (there is no value). value is NULL in rows other than value
     dimension: categorical
   - name: data_type
-    title: 値の型
-    description: Wikidata のデータ型。wikibase-item（項目の QID）、external-id（外部 ID）、string、url、time、quantity、globe-coordinate、monolingualtext、commonsMedia など
+    title:
+      ja: 値の型
+      en: Value type
+    description:
+      ja: Wikidata のデータ型。wikibase-item（項目の QID）、external-id（外部 ID）、string、url、time、quantity、globe-coordinate、monolingualtext、commonsMedia など
+      en: Wikidata data type. wikibase-item (QID of an item), external-id (external ID), string, url, time, quantity, globe-coordinate, monolingualtext, commonsMedia, etc.
     dimension: categorical
   - name: value
-    title: 値
+    title:
+      ja: 値
+      en: Value
     description: |-
       値を文字列にしたもの。型ごとの形:
       - wikibase-item・wikibase-property: QID・PID（Q4830453）。名前は labels テーブルで検索する
@@ -56,24 +84,52 @@ columns:
       - globe-coordinate: 「緯度,経度」。地球の座標なら latitude・longitude にも入る
       - monolingualtext: 文字列。言語は language
   - name: time_precision
-    title: 時刻の精度
-    description: time の値の精度。9 は年、10 は年月、11 は年月日まで。ほかの型は NULL
+    title:
+      ja: 時刻の精度
+      en: Time precision
+    description:
+      ja: time の値の精度。9 は年、10 は年月、11 は年月日まで。ほかの型は NULL
+      en: Precision of the time value. 9 is up to year, 10 up to year and month, 11 up to year, month, and day. NULL for other types
   - name: calendar
-    title: 暦
-    description: time の値の暦。gregorian（グレゴリオ暦）か julian（ユリウス暦）。1582 年より前の日付の多くはユリウス暦で、そのままではグレゴリオ暦の日付と比べられない。ほかの型は NULL
+    title:
+      ja: 暦
+      en: Calendar
+    description:
+      ja: time の値の暦。gregorian（グレゴリオ暦）か julian（ユリウス暦）。1582 年より前の日付の多くはユリウス暦で、そのままではグレゴリオ暦の日付と比べられない。ほかの型は NULL
+      en: Calendar of the time value. gregorian (Gregorian calendar) or julian (Julian calendar). Many dates before 1582 are in the Julian calendar and cannot be compared as they are with Gregorian dates. NULL for other types
     dimension: categorical
   - name: unit
-    title: 単位
-    description: quantity の単位の QID（Q11573 はメートル）。単位の無い量と、ほかの型は NULL
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: quantity の単位の QID（Q11573 はメートル）。単位の無い量と、ほかの型は NULL
+      en: QID of the unit of quantity (Q11573 is meter). NULL for quantities without a unit and for other types
   - name: latitude
-    title: 緯度
-    description: globe-coordinate のうち地球上の座標の緯度
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: globe-coordinate のうち地球上の座標の緯度
+      en: Latitude of globe-coordinate values that are coordinates on Earth
   - name: longitude
-    title: 経度
-    description: globe-coordinate のうち地球上の座標の経度
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: globe-coordinate のうち地球上の座標の経度
+      en: Longitude of globe-coordinate values that are coordinates on Earth
   - name: language
-    title: 言語
-    description: monolingualtext の言語コード（ja、ja-hira など）
+    title:
+      ja: 言語
+      en: Language
+    description:
+      ja: monolingualtext の言語コード（ja、ja-hira など）
+      en: Language code of monolingualtext (ja, ja-hira, etc.)
   - name: geometry
-    title: 位置
-    description: 地球上の座標の文の POINT。ほかの行は NULL
+    title:
+      ja: 位置
+      en: Position
+    description:
+      ja: 地球上の座標の文の POINT。ほかの行は NULL
+      en: POINT for statements of coordinates on Earth. NULL for other rows
