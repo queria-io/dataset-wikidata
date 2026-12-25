@@ -20,25 +20,55 @@ primary_key: [id]
 columns:
   - name: id
     title: QID
-    description: Wikidata の項目の ID（Q176821 など）
+    description:
+      ja: Wikidata の項目の ID（Q176821 など）
+      en: Wikidata item ID (Q176821, etc.)
   - name: label_ja
-    title: 名前
-    description: 日本語のラベル。無い項目は NULL
+    title:
+      ja: 名前
+      en: Name
+    description:
+      ja: 日本語のラベル。無い項目は NULL
+      en: Japanese label. NULL for items without one
   - name: label_en
-    title: 英語の名前
-    description: 英語のラベル
+    title:
+      ja: 英語の名前
+      en: English name
+    description:
+      ja: 英語のラベル
+      en: English label
   - name: description_ja
-    title: 説明
-    description: 日本語の説明（「東京都墨田区にある大相撲の会場」など）
+    title:
+      ja: 説明
+      en: Description
+    description:
+      ja: 日本語の説明（「東京都墨田区にある大相撲の会場」など）
+      en: Description in Japanese (e.g. "東京都墨田区にある大相撲の会場" (grand sumo venue in Sumida Ward, Tokyo))
   - name: sitelink_count
-    title: 記事の数
-    description: Wikipedia・Wikivoyage などの各言語版のうち、この項目の記事がある数
+    title:
+      ja: 記事の数
+      en: Number of articles
+    description:
+      ja: Wikipedia・Wikivoyage などの各言語版のうち、この項目の記事がある数
+      en: Number of language editions of Wikipedia, Wikivoyage, etc. that have an article on this item
   - name: modified_at
-    title: 更新日時
-    description: Wikidata でこの項目が最後に編集された日時
+    title:
+      ja: 更新日時
+      en: Update date and time
+    description:
+      ja: Wikidata でこの項目が最後に編集された日時
+      en: Date and time this item was last edited in Wikidata
   - name: revision_id
-    title: 版の ID
-    description: 取得したときの Wikidata の版の ID
+    title:
+      ja: 版の ID
+      en: Version ID
+    description:
+      ja: 取得したときの Wikidata の版の ID
+      en: Wikidata revision ID at the time of retrieval
   - name: source_url
-    title: 出典 URL
-    description: Wikidata の項目のページ
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: Wikidata の項目のページ
+      en: Wikidata item page

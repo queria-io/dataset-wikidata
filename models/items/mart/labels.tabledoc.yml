@@ -19,17 +19,33 @@ primary_key: [id, kind, language, ordinal]
 columns:
   - name: id
     title: ID
-    description: 項目の QID かプロパティの PID
+    description:
+      ja: 項目の QID かプロパティの PID
+      en: QID of the item or PID of the property
   - name: kind
-    title: 種類
-    description: label（名前）、description（説明）、alias（別名）
+    title:
+      ja: 種類
+      en: Kind
+    description:
+      ja: label（名前）、description（説明）、alias（別名）
+      en: label (name), description, alias
     dimension: categorical
   - name: language
-    title: 言語
-    description: ja（日本語）、en（英語）、zh-hans（中国語 簡体字）、zh-hant（中国語 繁体字）、zh（中国語、字体の指定なし）、ko（韓国語）
+    title:
+      ja: 言語
+      en: Language
+    description:
+      ja: ja（日本語）、en（英語）、zh-hans（中国語 簡体字）、zh-hant（中国語 繁体字）、zh（中国語、字体の指定なし）、ko（韓国語）
+      en: ja (Japanese), en (English), zh-hans (Simplified Chinese), zh-hant (Traditional Chinese), zh (Chinese, script unspecified), ko (Korean)
     dimension: categorical
   - name: ordinal
-    title: 順番
-    description: 別名の並び順（0 から）。名前と説明は 0
+    title:
+      ja: 順番
+      en: Sequence
+    description:
+      ja: 別名の並び順（0 から）。名前と説明は 0
+      en: Order of the alternative names (from 0). Name and description are 0
   - name: text
-    title: 文字列
+    title:
+      ja: 文字列
+      en: Character string

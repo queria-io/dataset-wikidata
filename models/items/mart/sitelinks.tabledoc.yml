@@ -13,11 +13,21 @@ primary_key: [id, site]
 columns:
   - name: id
     title: QID
-    description: items テーブルの id
+    description:
+      ja: items テーブルの id
+      en: id of the items table
   - name: site
-    title: サイト
-    description: 記事のあるサイト（jawiki は日本語版 Wikipedia、enwiki は英語版、jawikivoyage は日本語版 Wikivoyage）
+    title:
+      ja: サイト
+      en: Site
+    description:
+      ja: 記事のあるサイト（jawiki は日本語版 Wikipedia、enwiki は英語版、jawikivoyage は日本語版 Wikivoyage）
+      en: Site where the article is (jawiki is the Japanese Wikipedia, enwiki the English edition, jawikivoyage the Japanese Wikivoyage)
   - name: title
-    title: 記事名
+    title:
+      ja: 記事名
+      en: Article name
   - name: article_url
-    title: 記事の URL
+    title:
+      ja: 記事の URL
+      en: Article URL
