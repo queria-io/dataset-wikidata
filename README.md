@@ -109,7 +109,7 @@ WHERE id = 'Q176821' AND kind = 'label' AND language IN ('zh-hans', 'ko');
 - 座標の無い項目も入ります。位置を使うときは P625 の文がある項目に絞ってください
 - 同じプロパティに値が複数あるときは、ランクが preferred の文があればそれを、無ければ normal の文を使うのが Wikidata の決まりです。deprecated は誤りや古い値として残された文です
 - 時刻の値は Wikidata の形（`1985-01-09T00:00:00Z`）のまま持ち、精度を `time_precision`（9 は年、10 は年月、11 は年月日）、暦を `calendar`（gregorian・julian）に持ちます。精度より細かい桁は意味を持ちません。古い寺社の創建日などはユリウス暦の日付です
-- 名前・説明・別名は日本語（ja）・英語（en）・中国語（zh-hans・zh-hant・zh）・韓国語（ko）だけです。`items` 表の名前と説明は日本語と英語です
+- 名前・説明・別名は日本語（ja）・英語（en）・中国語（zh-hans・zh-hant・zh）・韓国語（ko）だけです。`items` 表の名前は日本語と英語、説明は日本語だけです
 
 ## ビルド
 
