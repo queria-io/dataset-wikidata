@@ -13,17 +13,30 @@ description:
 
     Source: Wikidata (CC0 1.0). Processed by Queria.
 topics:
-  - Wikidata
-  - 施設
-  - ランドマーク
-  - 地名
-  - 寺社
-  - 駅
-  - 学校
-  - 企業
-  - 法人番号
-  - 名寄せ
-  - オープンデータ
+  ja:
+    - Wikidata
+    - 施設
+    - ランドマーク
+    - 地名
+    - 寺社
+    - 駅
+    - 学校
+    - 企業
+    - 法人番号
+    - 名寄せ
+    - オープンデータ
+  en:
+    - Wikidata
+    - facilities
+    - landmarks
+    - place names
+    - temples and shrines
+    - stations
+    - schools
+    - companies
+    - corporate number
+    - entity resolution
+    - open data
 language: ja
 licenses:
   - CC0-1.0
