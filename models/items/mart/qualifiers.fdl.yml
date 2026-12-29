@@ -1,61 +1,39 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: items.qualifiers
 title:
-  ja: 項目の文
-  en: Item statements
+  ja: 文の修飾子
+  en: Statement qualifiers
 description:
   ja: |-
-    日本の項目の文（Wikidata の statement）です。1 行が 1 つの文で、項目・プロパティ・値の列があります。
-
-    - 同じプロパティに値が複数あることがあります。ランク（rank）が preferred の文があればそれを、無ければ normal の文を使うのが Wikidata の決まりです。deprecated は誤りや古い値として残された文です
-    - プロパティの名前は `labels` テーブルで検索します（P31 は「分類」）
-    - 文に付いた期間や順番などの修飾子は `qualifiers` テーブルにあります
-    - 出典（reference）は持っていません
+    文に付いた修飾子（Wikidata の qualifier）です。1 行が 1 つの修飾子です。期間（P580 開始・P582 終了）、時点（P585）、順番などがあります。
   en: |-
-    Statements (Wikidata statements) of items in Japan. Each row is one statement, with its item, property, and value.
-
-    - A property can have several values. By Wikidata convention, use the statement with rank preferred if there is one, and otherwise the statements with rank normal. A deprecated statement is kept as an erroneous or outdated value.
-    - Look up property names in the `labels` table (P31 is "instance of").
-    - Qualifiers attached to a statement, such as period and order, are in the `qualifiers` table.
-    - References are not included.
+    Qualifiers (Wikidata qualifiers) attached to statements. Each row is one qualifier. They include period (P580 start and P582 end), point in time (P585), and order.
 sources:
   - wikidata
 spatial_coverage: [JP]
-primary_key: [statement_id]
+primary_key: [statement_id, property, ordinal]
 columns:
   - name: statement_id
     title:
       ja: 文の ID
       en: Sentence ID
     description:
-      ja: Wikidata の文の ID（QID$GUID の形）
-      en: Wikidata statement ID (in the form QID$GUID)
-  - name: id
-    title: QID
-    description:
-      ja: 文を持つ項目。items テーブルの id
-      en: Item that has the statement. id in the items table
+      ja: 修飾子が付いた文。statements テーブルの statement_id
+      en: The statement to which the qualifier is attached. statement_id in the statements table
   - name: property
     title:
       ja: プロパティ
       en: Property
     description:
-      ja: プロパティの ID（P31 は分類、P625 は座標、P3225 は法人番号、P571 は設立日）
-      en: Property ID (P31 is instance of, P625 is coordinates, P3225 is corporate number, P571 is inception date)
+      ja: 修飾子のプロパティの ID
+      en: ID of the qualifier's property
   - name: ordinal
     title:
       ja: 順番
       en: Sequence
     description:
-      ja: 同じ項目・プロパティの中の、Wikidata での並び順（0 から）
-      en: Order within the same item and property as in Wikidata (from 0)
-  - name: rank
-    title:
-      ja: ランク
-      en: Rank
-    description:
-      ja: preferred（優先）、normal（通常）、deprecated（非推奨）
-      en: preferred, normal, deprecated
-    dimension: categorical
+      ja: 同じ文・プロパティの中の並び順（0 から）
+      en: Order within the same statement and property (from 0)
   - name: snak_type
     title:
       ja: 値の有無
@@ -126,10 +104,3 @@ columns:
     description:
       ja: monolingualtext の言語コード（ja、ja-hira など）
       en: Language code of monolingualtext (ja, ja-hira, etc.)
-  - name: geometry
-    title:
-      ja: 位置
-      en: Position
-    description:
-      ja: 地球上の座標の文の POINT。ほかの行は NULL
-      en: POINT for statements of coordinates on Earth. NULL for other rows
